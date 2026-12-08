@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brijesh Ray Bhar – Aspiring Technical Teacher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5f3; --surface:#ffffff; --ink:#10201f; --muted:#4d6361; --line:#d3dedb;
+  --board:#14322e; --chalk:#eef3ee; --gold:#e8a200; --gold-ink:#7a5200; --link:#0b5f55;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1716; --surface:#132422; --ink:#e8f0ee; --muted:#9db3af; --line:#25403c;
+    --board:#071110; --chalk:#eef3ee; --gold:#f2b320; --gold-ink:#f2b320; --link:#6fd3c2; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1716; --surface:#132422; --ink:#e8f0ee; --muted:#9db3af; --line:#25403c;
+  --board:#071110; --chalk:#eef3ee; --gold:#f2b320; --gold-ink:#f2b320; --link:#6fd3c2; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.08rem/1.7 "Source Serif 4",Georgia,serif}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+h1,h2,h3,.sans{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.1rem;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:700;font-size:.95rem;text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:48px 0 72px}
+.hero h1{font-size:clamp(2.8rem,8vw,5.6rem);line-height:.95;margin:0 0 20px;font-weight:800;letter-spacing:-.03em}
+.hero p.role{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:700;font-size:1.25rem;margin:0 0 12px;color:var(--gold-ink)}
+.hero p.lead{margin:0 0 28px;color:var(--muted);max-width:34em}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.btn:hover{transform:translateY(-1px)}
+.board{background:var(--board);color:var(--chalk);border-radius:14px;padding:22px 24px;border:8px solid #8a6a3d;box-shadow:0 18px 40px -20px rgba(0,0,0,.5);font:500 .95rem/1.7 ui-monospace,Menlo,Consolas,monospace;min-height:230px}
+.board pre{margin:0;white-space:pre-wrap;font:inherit}
+.board .k{color:#f2c75a}.board .s{color:#9fe0c9}
+.cursor{display:inline-block;width:.6em;height:1.1em;background:var(--chalk);vertical-align:-.2em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 28px;letter-spacing:-.02em;line-height:1.1}
+.about{max-width:42em;font-size:1.2rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 40px;list-style:none;padding:0;margin:0}
+.skills li{padding:12px 0;border-bottom:1px solid var(--line);font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:700}
+.timeline{display:grid;gap:28px}
+.item{display:grid;grid-template-columns:200px 1fr;gap:24px}
+.item .when{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:700;color:var(--gold-ink)}
+.item h3{margin:0 0 6px;font-size:1.35rem}
+.item ul{margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.award{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.award h3{margin:0 0 8px;font-size:1.2rem}
+.award p{margin:0;color:var(--muted)}
+.big{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:800;font-size:3rem;line-height:1;color:var(--gold-ink)}
+.contact-list{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:1.2rem}
+.contact-list span{display:inline-block;min-width:90px;font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:700;color:var(--muted)}
+footer{padding:32px 0 40px;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line)}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:24px}
+  .item{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}html{scroll-behavior:auto}}
+
+/* Colourful theme */
+:root{--bg:#f6f4ff;--surface:#fff;--ink:#1d1246;--muted:#51487a;--line:#ddd6fa;--gold:#ffc83d;--gold-ink:#b0176b;--link:#4b2fd6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120b2e;--surface:#1e1546;--ink:#f3f0ff;--muted:#bdb4e6;--line:#372b6e;--gold-ink:#ff8cc6;--link:#8fdcff}}
+:root[data-theme="dark"]{--bg:#120b2e;--surface:#1e1546;--ink:#f3f0ff;--muted:#bdb4e6;--line:#372b6e;--gold-ink:#ff8cc6;--link:#8fdcff}
+.hero{background:linear-gradient(120deg,#4b2fd6,#b0176b 65%,#c2410c);color:#fff;border-radius:28px;padding:48px 32px;margin-bottom:48px}
+.hero p.role,.hero p.lead{color:#fff}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem)}
+.board{background:#160d3d;border-color:#ffc83d}
+nav{gap:8px}
+nav a{padding:7px 14px;border-radius:999px;background:var(--surface);border:2px solid var(--line);color:var(--ink)}
+nav a:hover{background:#4b2fd6;color:#fff}
+.btn{display:inline-block;border:0;color:#fff;background:#4b2fd6;box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .15s}
+.btn:hover{transform:translateY(-3px)}
+.btn.primary{background:#ffc83d;color:#1d1246}
+.btn.wa{background:#0b7a43}
+.btn.ig{background:linear-gradient(90deg,#7b2ff7,#d6246e,#c2410c)}
+.btn.mail{background:#4b2fd6}
+.btn.call{background:#0369a1}
+.skills{display:flex;flex-wrap:wrap;gap:12px}
+.skills li{border:0;border-radius:999px;padding:10px 20px;color:#fff;background:#4b2fd6}
+.skills li:nth-child(4n+2){background:#b0176b}
+.skills li:nth-child(4n+3){background:#b4380a}
+.skills li:nth-child(4n){background:#0f766e}
+.award{border-top:8px solid #4b2fd6}
+.award:nth-child(2){border-top-color:#d6246e}
+.award:nth-child(3){border-top-color:#0f9f8f}
+.contact-list{margin-bottom:28px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top">Brijesh Ray Bhar</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <p class="role">B.Tech.Ed. IT student · Aspiring technical teacher</p>
+        <h1>Brijesh Ray Bhar</h1>
+        <p class="lead">I use computer design, programming and technology to help students learn digital skills.</p>
+        <div class="btns">
+          <a class="btn primary" href="#contact">Get in touch</a>
+          <a class="btn wa" href="https://wa.me/9779707537662" target="_blank" rel="noopener">WhatsApp me</a>
+          <a class="btn ig" href="https://instagram.com/mr.brijeshraybhar007" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <div class="board" aria-label="A short program that says hello to the class">
+        <pre id="code" aria-hidden="true"></pre><span class="cursor" aria-hidden="true"></span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section id="about"><div class="wrap">
+  <h2>About me</h2>
+  <p class="about">I’m a motivated and responsible B.Tech.Ed. student in Information Technology, and I want to work as a technical teacher. I aim to use my computer design, programming and technology skills to support effective teaching, encourage students to learn digital skills, and contribute positively to an educational institution.</p>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>What I can do</h2>
+  <ul class="skills">
+    <li>Computer design and graphics</li>
+    <li>Computer programming</li>
+    <li>Information technology</li>
+    <li>Teaching and training</li>
+    <li>Communication and presentation</li>
+    <li>Community and social work</li>
+    <li>Teamwork and collaboration</li>
+  </ul>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience and education</h2>
+  <div class="timeline">
+    <div class="item">
+      <div class="when">Currently pursuing</div>
+      <div><h3>B.Tech.Ed. in Information Technology</h3>
+      <p style="margin:0;color:var(--muted)">Training to become a technical teacher, with a focus on teaching and training skills, computer design and programming.</p></div>
+    </div>
+    <div class="item">
+      <div class="when">2 years</div>
+      <div><h3>Computer Design Team Member</h3>
+      <ul>
+        <li>Worked as a member of a computer design team</li>
+        <li>Assisted with computer-related design and technical tasks</li>
+        <li>Collaborated with team members to complete assigned projects</li>
+        <li>Developed practical computer and teamwork skills</li>
+      </ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="achievements"><div class="wrap">
+  <h2>Achievements</h2>
+  <div class="awards">
+    <div class="award"><div class="big">100%</div><h3>Bachelor’s scholarship</h3><p>Awarded a full scholarship for Bachelor’s-level study.</p></div>
+    <div class="award"><h3>Awards and certificates</h3><p>Received multiple awards and certificates for academic and extracurricular achievements.</p></div>
+    <div class="award"><h3>Community work</h3><p>Recognized for active participation in educational and social activities.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Let’s talk</h2>
+  <ul class="contact-list">
+    <li><span>Email</span><a href="mailto:brijeshraybhar@gmail.com">brijeshraybhar@gmail.com</a></li>
+    <li><span>Phone</span><a href="tel:+9779707537662">9707537662</a></li>
+    <li><span>WhatsApp</span><a href="https://wa.me/9779707537662" target="_blank" rel="noopener">9707537662</a></li>
+    <li><span>Instagram</span><a href="https://instagram.com/mr.brijeshraybhar007" target="_blank" rel="noopener">mr.brijeshraybhar007</a></li>
+    <li><span>Address</span>Jagarnathpur Rural Municipality, Ward No. 01</li>
+  </ul>
+  <div class="btns">
+    <a class="btn wa" href="https://wa.me/9779707537662" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <a class="btn ig" href="https://instagram.com/mr.brijeshraybhar007" target="_blank" rel="noopener">Follow on Instagram</a>
+    <a class="btn mail" href="mailto:brijeshraybhar@gmail.com">Send email</a>
+    <a class="btn call" href="tel:+9779707537662">Call me</a>
+  </div>
+</div></section>
+
+<div class="wrap"><footer>© 2026 Brijesh Ray Bhar</footer></div>
+
+<script>
+(function(){
+  var lines=[
+    '<span class="k">class</span> Teacher:',
+    '    name = <span class="s">"Brijesh Ray Bhar"</span>',
+    '    teaches = [<span class="s">"Computer basics"</span>,',
+    '               <span class="s">"Programming"</span>, <span class="s">"Design"</span>]',
+    '',
+    '<span class="k">def</span> greet():',
+    '    print(<span class="s">"Hello, class!"</span>)'
+  ];
+  var el=document.getElementById('code'),html=lines.join('\n');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){el.innerHTML=html;return;}
+  var i=0,out='',inTag=false;
+  (function tick(){
+    if(i>=html.length)return;
+    var c=html[i];
+    if(c==='<'){var j=html.indexOf('>',i);out+=html.slice(i,j+1);i=j+1;return tick();}
+    out+=c;i++;
+    el.innerHTML=out+(out.indexOf('<span')>-1&&(out.split('<span').length>out.split('</span>').length)?'</span>':'');
+    setTimeout(tick,c==='\n'?220:32);
+  })();
+})();
+</script>
+</body>
+</html>
